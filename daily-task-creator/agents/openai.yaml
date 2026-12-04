@@ -1,0 +1,3 @@
+interface:
+  display_name: "Daily Task Creator"
+  short_description: "Keep AutoHarvester creating and hardening tasks"

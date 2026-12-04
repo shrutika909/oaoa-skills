@@ -7,6 +7,7 @@ skills directory — no OD-specific paths.
 
 | Skill | Use when |
 |---|---|
+| [`daily-task-creator`](daily-task-creator/) | Keep an existing AutoHarvester batch moving and harden measured too-easy tasks using exact-revision evidence. |
 | `oaoa-health-incident-harvester-farm` | Selecting one eligible closed Health Incident from a named task or authorized OpsMate experiment, deriving a source-safe Terminal-Bench idea from complete baseline/Muse evidence, and handing only the validated fictional brief to Harvester. |
 | `oaoa-sev-data-task-builder` | Creating one OAOA Terminal-Bench or SWE-Bench task from a named mitigated SEV, a Logview Health Incident task, or an authorized OpsMate experiment. Requires `benchmark=tbench\|swebench` + exactly one source. |
 | `oaoa-sev-task-autopilot` | Developing / repairing an OAOA Terminal-Bench RCA task end-to-end until its exact SHA is `READY_FOR_HUMAN_SUBMISSION` (`new`, `develop-draft`, or `repair-existing` modes). |
@@ -28,6 +29,12 @@ cp -r oaoa-health-incident-harvester-farm oaoa-sev-task-autopilot oaoa-sev-task-
 Keep the four folders as siblings — the Health Incident Harvester requires the
 Autopilot and data-task-builder source/evidence contracts, and `oaoa-sev-data-task-builder` references
 `../oaoa-sev-task-autopilot/SKILL.md` and `./build-sev-query-databases/SKILL.md`.
+
+On a host with AutoHarvester, copy Daily Task Creator into your Codex skills directory.
+
+```bash
+cp -r daily-task-creator ~/.codex/skills/
+```
 
 ## Visual guide
 
