@@ -14,7 +14,10 @@ Farmer documentation. Scope all actions to the board and work the operator autho
 
 1. Check the service and take one `farmer --board BOARD status --json` snapshot.
    Verify the track, task format, and configured destination before writing
-   anything. Inspect a named card with `farmer --board BOARD inspect CARD --json`
+   anything. For Oncall Agents on Avocado (OAOA) work, confirm the configured
+   destination supports Labs attribution. Report a destination that strips Labs
+   tags as a blocker. Inspect a named card with
+   `farmer --board BOARD inspect CARD --json`
    if its owner, blocker, or current revision is unclear.
 2. Aim for 30–40 concurrent tasks when requested and admitted by native capacity.
    Keep available slots busy within the configured worker, disk, and model limits.
@@ -27,7 +30,11 @@ Farmer documentation. Scope all actions to the board and work the operator autho
    against existing cards and publications before adding work. Use peer tasks
    to learn design patterns and build original tests and fixtures.
 4. Continue eligible creation, native publication, and repair while other tasks
-   run validation or await review. Use Farmer `drive` for local cards and
+   run validation or await review. Before publishing a new OAOA task, confirm
+   `[metadata].tags` in `task.toml` contains both exact tags `aai-labs` and
+   `aai-labs-oncall-agents-on-avocado`. Keep the canonical project tag first
+   among `aai-labs-<project>` attribution tags and preserve unrelated tags.
+   Use Farmer `drive` for local cards and
    `revive` for eligible drafts. Use `revive TASK --repair "OUTCOME" --objective
    "GOAL"` for an explicit hardening request on a named draft without a live
    owner. Let an existing owner finish its current revision and keep its task.
@@ -44,6 +51,11 @@ the current track's official gates. Apply one coherent change per round and
 recheck the exact revision before spending another round.
 
 ## Report and hand off
+
+For a newly published OAOA task, use
+`codimango task show TASK --defer-heal --json` to verify both tags and the
+project tag's position on the exact imported commit before counting it toward
+the tagged quota or treating it as ready for separately authorized submission.
 
 Report the current batch's queued, building, repairing, pushed, green, submitted,
 and in-review state from the board and platform. List review task names and URLs
